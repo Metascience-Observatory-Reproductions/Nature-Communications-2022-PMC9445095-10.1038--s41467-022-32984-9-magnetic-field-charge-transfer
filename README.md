@@ -30,11 +30,47 @@ What the paper says about them:
 ## Finding
 
 ```matlab
+% Generates the replicate cells (cells B to P) of the Source Data workbook of Lin, Zhu, Tang & Wang,
+% Nature Communications 13, 5230 (2022), from MATLAB's default random stream.
+% Each row below is one spreadsheet row: round(a + b*z(p + 1), 2) for the 0-based stream positions p.
 rng('default')                       % Mersenne Twister, seed 5489 (same as rng(0))
-z = randn(2850, 1);
-% one spreadsheet row: cells B, C, D, ... = round(a + b*z(p + 1), 2); p = stream positions (0-based)
-% Figure 2a, row 14 (field off, O2 0 mg/L):  round(184.8 + 10.0*z(1426:1440), 2)
-% Figure 1c, row 21 (SiO2, 0.2 T): a = 4.0, b = 1.04, p = 221-223, 225-230, 234-239
+z = randn(2850, 1);                  % draws 0 to 2849; the last row ends at draw 2849
+
+% sheet, Excel row, a, b, 0-based stream positions of cells B to P in order
+rows = {
+  'Figure 1c', 5, 9.0, 2.04, [61:65 67:74 78:79];
+  'Figure 1c', 7, 44.03, 2.04, [26:38];
+  'Figure 1c', 12, 5.2, 0.64, [100 102 104 106:107 109:112 114:119];
+  'Figure 1c', 13, 6.0, 0.74, [121:123 125:133 135 137:138];
+  'Figure 1c', 14, 10.0, 0.84, [140 142:144 146 148:155 157:158];
+  'Figure 1c', 15, 30.0, 2.02, [160:168 173:178];
+  'Figure 1c', 16, 56.5, 3.24, [180 182:188 190:192 195:196 198:199];
+  'Figure 1c', 20, 3.9, 0.64, [200:207 210:215 218];
+  'Figure 1c', 21, 4.0, 1.04, [221:223 225:230 234:239];
+  'Figure 1c', 23, 5.8, 1.24, [260 262 264:266 269:277 279];
+  'Figure 1d', 4, -1.06, 0.5, [301:305 308:317];
+  'Figure 1d', 5, 8.0, 1.24, [320 322:326 329:334 336:337 339];
+  'Figure 1d', 6, 18.7, 1.68, [340:341 343:348 351:355 357 359];
+  'Figure 1d', 8, 71.8, 2.64, [385:399];
+  'Figure 1d', 12, 4.086, 0.86, [420:434];
+  'Figure 1d', 13, 6.0, 1.04, [435:449];
+  'Figure 1d', 14, 10.19, 1.36, [450:464];
+  'Figure 1d', 15, 21.58, 2.04, [495:509];
+  'Figure 1d', 16, 44.63, 3.24, [510:524];
+  'Figure 1d', 20, 2.87, 1.24, [525:539];
+  'Figure 1d', 21, 3.0, 0.64, [540:554];
+  'Figure 1d', 22, 5.08, 1.08, [555:569];
+  'Figure 1d', 23, 4.35, 1.24, [570:584];
+  'Figure 1d', 24, 4.63, 0.98, [585:599];
+  'Figure 1e', 4, 3.78, 0.64, [600:614];
+  'Figure 1e', 5, 9.0, 1.72, [615:629];
+  'Figure 1e', 6, 21.244, 2.44, [690:704];
+  'Figure 1e', 7, 45.603, 2.62, [720:734];
+  'Figure 1e', 8, 64.72, 2.5, [735:749];
+  'Figure 1e', 12, 5.32, 0.7, [750:764];
+  'Figure 1e', 13, 6.0, 0.42, [765:779];
+  'Figure 1e', 14, 17.19, 1.68, [795:809];
+% first 40 of 132 lines; the full program is generate.m
 ```
 
 - **Rows and cells.** 117 of the 201 transcribed rows have cells reproduced: 1,753 of 3,015 cells. `replay.py` lists, for each row, `a`, `b` and the stream positions (`BLOCKS`).
