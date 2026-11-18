@@ -11,6 +11,10 @@
 
 Shiquan Lin, Laipan Zhu, Zhen Tang, Zhong Lin Wang, "Spin-selected electron transfer in liquid–solid contact electrification", *Nature Communications* 13, 5230 (2022). DOI [10.1038/s41467-022-32984-9](https://doi.org/10.1038/s41467-022-32984-9); [Europe PMC PMC9445095](https://europepmc.org/article/PMC/PMC9445095).
 
+## Important
+
+Findings discussed in this README file are presented for informational purposes only. Nothing shown or expressed is intended to be an accusation of misconduct against any party, nor should be used in place of an independent investigation by responsible authorities. We believe the material included here is accurate; however, this material has not been independently verified, audited, or tested. We cannot and do not guarantee that it is error-free. Everything here is based on publicly available information, which may be incomplete or in error. Additional information, such as raw data or clarification by the authors, could affect the information presented and any concerns expressed. So far as we know, none of the authors involved in the production of this material have any financial conflicts of interest with the research or researchers discussed.
+
 ## Dataset
 
 The Source Data workbook (`41467_2022_32984_MOESM2_ESM.xlsx`, one sheet per figure panel) holds, in each row, 15 replicate values (cells B to P) of a charge density in μC/m² for one field strength, O₂ concentration, liquid, temperature or step, followed by an "Average (uC/m2)" and an "SD (uC/m2)" column. `make_csv.py` transcribes the 201 rows with at least 10 replicate cells into `PMC9445095-magnetic-field-charge-transfer.csv` (3,015 cells).
@@ -218,7 +222,3 @@ cd rngdetect_replay_kit && python replay.py
 ```
 
 **Funding stated** (Acknowledgements). "Research was supported by the National Key R & D Project from Minister of Science and Technology (2021YFA1201601), National Natural Science Foundation of China (Grant No. 52005044)."
-
-## Important
-
-Findings discussed in this README file are presented for informational purposes only. Nothing shown or expressed is intended to be an accusation of misconduct against any party, nor should be used in place of an independent investigation by responsible authorities. We believe the material included here is accurate; however, this material has not been independently verified, audited, or tested. We cannot and do not guarantee that it is error-free. Everything here is based on publicly available information, which may be incomplete or in error. Additional information, such as raw data or clarification by the authors, could affect the information presented and any concerns expressed. So far as we know, none of the authors involved in the production of this material have any financial conflicts of interest with the research or researchers discussed.
